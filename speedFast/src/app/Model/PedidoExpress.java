@@ -1,6 +1,9 @@
 package app.Model;
 
-public class PedidoExpress extends Pedido{
+import app.Interfaces.Cancelable;
+import app.Interfaces.Despachable;
+
+public class PedidoExpress extends Pedido implements Despachable, Cancelable{
     public PedidoExpress(int idPedido, String direccionEntrega, double distanciaKm, String express) {
         super(idPedido, direccionEntrega, distanciaKm);
     }
@@ -23,5 +26,24 @@ public class PedidoExpress extends Pedido{
     public void mostrarResumen() {
         System.out.println("PedidoExpress #" + getIdPedido());
         super.mostrarResumen();
+    }
+
+    @Override
+    public void asignarRepartidor(){
+        System.out.println("Buscando repartidor para entrega pedido express...");
+    }
+
+    public void asignarRepartidor(String nombre){
+        System.out.println("Repartidor asignado: " + nombre);
+    }
+
+    @Override
+    public void despachar(){
+        System.out.println("Pedido express despachado correctamente");
+    }
+
+    @Override
+    public void cancelar(){
+        System.out.println("Cancelando pedido express #" + getIdPedido() +"...");
     }
 }

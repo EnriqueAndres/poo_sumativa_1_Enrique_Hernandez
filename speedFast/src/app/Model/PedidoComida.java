@@ -1,8 +1,12 @@
 package app.Model;
 
-public class PedidoComida extends Pedido{
+import app.Interfaces.Cancelable;
+import app.Interfaces.Despachable;
 
-     public PedidoComida(int idPedido, String direccionEntrega, double distanciaKm, String comida) {
+
+public class PedidoComida extends Pedido implements Despachable, Cancelable{
+
+     public PedidoComida(int idPedido, String direccionEntrega, double distanciaKm) {
         super(idPedido, direccionEntrega, distanciaKm);
     }
 
@@ -17,9 +21,33 @@ public class PedidoComida extends Pedido{
     }
 
     @Override
+    public void asignarRepartidor(){
+        System.out.println("Repartidor asignado: ");
+    }
+
+    public void asignarRepartidor(String nombre){
+        if (nombre != null && nombre.isEmpty()){
+            System.out.println("Anonimo");
+        }else{
+            System.out.println(nombre);
+        }
+        
+    }
+
+    
+    @Override
     public void mostrarResumen() {
         System.out.println("PedidoComida #" + getIdPedido());
         super.mostrarResumen();
-    
+    }
+
+    @Override
+    public void despachar(){
+        System.out.println("Pedido despachado correctamente");
+    }
+
+    @Override
+    public void cancelar() {
+        System.out.println("Cancelando pedido comida #"+ getIdPedido() + "...");
     }
 }

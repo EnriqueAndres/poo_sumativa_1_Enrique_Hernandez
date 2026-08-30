@@ -29,6 +29,12 @@ public abstract class Pedido {
         System.out.println("Dirección de Entrega: " + direccionEntrega + ", Distancia: " + distanciaKm + " km");
     }
 
+    public void asignarRepartidor(){}
+
+    public void asignarRepartidor(String nombre){
+        System.out.println(nombre);
+    }
+
     //metodo abstracto
     public abstract double calcularTiempoEntrega();
 

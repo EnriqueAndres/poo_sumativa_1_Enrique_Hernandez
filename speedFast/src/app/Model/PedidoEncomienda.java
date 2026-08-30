@@ -1,10 +1,11 @@
 
 package app.Model;
 
-/**
- * PedidoEncomienda
- */
-public class PedidoEncomienda extends Pedido{
+import app.Interfaces.Cancelable;
+import app.Interfaces.Despachable;
+
+
+public class PedidoEncomienda extends Pedido implements Despachable, Cancelable{
 
     public PedidoEncomienda(int idPedido, String direccionEntrega, double distanciaKm, String encomienda) {
         super(idPedido, direccionEntrega, distanciaKm);
@@ -24,5 +25,25 @@ public class PedidoEncomienda extends Pedido{
     public void mostrarResumen() {
         System.out.println("PedidoEncomienda #" + getIdPedido());
         super.mostrarResumen();
+    }
+
+
+    @Override
+    public void asignarRepartidor(){
+        System.out.println("Buscando repartidor para entrega de encomienda...");
+    }
+
+    public void asignarRepartidor(String nombre){
+        System.out.println("Repartidor asignado: " + nombre);
+    }
+
+    @Override
+    public void despachar(){
+        System.out.println("Pedido despachado correctamente");
+    }
+
+    @Override
+    public void cancelar(){
+        System.out.println("Cancelando pedido encomienda #"+ getIdPedido() + "...");
     }
 }

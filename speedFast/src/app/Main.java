@@ -1,23 +1,41 @@
 package app;
 import java.util.ArrayList;
 
-import app.Model.*;;
+import app.Model.*;
+import app.Interfaces.Despachable;
 
 public class Main{
     public static void main(String[] args) {
         
-        ArrayList<Pedido> pedidos = new ArrayList<>();
-        pedidos.add(new PedidoComida(1, "Calle 123", 3, "Pizza"));
+        PedidoHistorial historial = new PedidoHistorial();
 
-        pedidos.add(new PedidoEncomienda(2, "Avenida 456", 7, "Paquete"));
+        PedidoComida pedido1 = new PedidoComida(1, "Calle 123", 8);
 
-        pedidos.add(new PedidoExpress(3, "Calle 789", 4.9, "Documento"));
+        pedido1.mostrarResumen();
+        pedido1.calcularTiempoEntrega();
+        pedido1.asignarRepartidor();
+        pedido1.asignarRepartidor("Enrique");
+        pedido1.despachar();
+        historial.registro(pedido1.getIdPedido());
+        
 
-        for (Pedido pedido : pedidos) {
-            pedido.mostrarResumen();
-            pedido.calcularTiempoEntrega();
-            System.out.println("-------------------------");
+        pedido1.cancelar();
+
+        System.out.println("---------------------------");
+
+        PedidoComida pedido2 = new PedidoComida(2, "Calle flor 34", 4);
+
+        pedido2.mostrarResumen();
+        pedido2.calcularTiempoEntrega();
+        pedido2.asignarRepartidor();
+        pedido2.asignarRepartidor("");
+        pedido2.despachar();
+        historial.registro(2);
+     
+        System.out.println("Historial");
+        for (String i : historial.verHistorial()){
+            
+            System.err.println("- Pedido " + i);
         }
-    
     }
 }
