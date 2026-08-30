@@ -4,8 +4,12 @@ import app.Interfaces.Cancelable;
 import app.Interfaces.Despachable;
 
 public class PedidoExpress extends Pedido implements Despachable, Cancelable{
+
+    private String repartidor;
+
     public PedidoExpress(int idPedido, String direccionEntrega, double distanciaKm, String express) {
         super(idPedido, direccionEntrega, distanciaKm);
+        this.repartidor = "Sin repartidor";
     }
 
     @Override
@@ -33,8 +37,12 @@ public class PedidoExpress extends Pedido implements Despachable, Cancelable{
         System.out.println("Buscando repartidor para entrega pedido express...");
     }
 
-    public void asignarRepartidor(String nombre){
-        System.out.println("Repartidor asignado: " + nombre);
+    public void asignarRepartidor(String repartidor){
+        if (repartidor != null && !repartidor.isEmpty()){
+            this.repartidor = repartidor;
+        }else{
+            this.repartidor = "Anonimo";
+        }
     }
 
     @Override

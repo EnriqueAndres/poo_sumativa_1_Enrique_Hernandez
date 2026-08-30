@@ -8,9 +8,10 @@ public class PedidoHistorial implements Rastreable {
   
     private List<String> registros = new ArrayList<>();
 
-    public void registro(int idPedido){
+    public void registro(int idPedido, String tipoPedido, String repartidor){
         String idCambio = String.valueOf(idPedido);
-        registros.add(idCambio);
+        String detalleHistorial = tipoPedido + " #" + idCambio + " - " + "entregado por " + repartidor;  
+        registros.add(detalleHistorial);
     }
 
     @Override

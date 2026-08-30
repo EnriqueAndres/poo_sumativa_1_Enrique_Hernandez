@@ -9,14 +9,14 @@ public class Main{
         
         PedidoHistorial historial = new PedidoHistorial();
 
-        PedidoComida pedido1 = new PedidoComida(1, "Calle 123", 8);
+        PedidoComida pedido1 = new PedidoComida(1, "Calle Santos 12", 4);
 
         pedido1.mostrarResumen();
         pedido1.calcularTiempoEntrega();
         pedido1.asignarRepartidor();
         pedido1.asignarRepartidor("Enrique");
         pedido1.despachar();
-        historial.registro(pedido1.getIdPedido());
+        historial.registro(pedido1.getIdPedido(), PedidoComida.class.getSimpleName(), pedido1.getRepartidor());
         
 
         pedido1.cancelar();
@@ -30,12 +30,33 @@ public class Main{
         pedido2.asignarRepartidor();
         pedido2.asignarRepartidor("");
         pedido2.despachar();
-        historial.registro(2);
-     
+        historial.registro(pedido2.getIdPedido(), PedidoComida.class.getSimpleName(), pedido2.getRepartidor());
+
+        System.out.println("---------------------------");
+
+        PedidoEncomienda pedido3 = new PedidoEncomienda(3, "Calle sur 450", 10);
+        pedido3.mostrarResumen();
+        pedido3.calcularTiempoEntrega();
+        pedido3.asignarRepartidor();
+        pedido3.asignarRepartidor("Tedy");
+        pedido3.despachar();
+        historial.registro(pedido3.getIdPedido(), PedidoEncomienda.class.getSimpleName(), pedido3.getRepartidor());
+
+        System.out.println("-------------------------");
+        
+        PedidoEncomienda pedido4 = new PedidoEncomienda(4, "Calle norte 845", 9);
+
+        pedido4.mostrarResumen();
+        pedido4.calcularTiempoEntrega();
+        pedido4.asignarRepartidor();
+        pedido4.asignarRepartidor("Norma");
+        pedido4.despachar();
+        historial.registro(pedido4.getIdPedido(), PedidoExpress.class.getSimpleName(), pedido4.getRepartidor());
+    
         System.out.println("Historial");
         for (String i : historial.verHistorial()){
             
-            System.err.println("- Pedido " + i);
+            System.err.println("- " + i);
         }
     }
 }
