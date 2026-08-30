@@ -13,8 +13,8 @@ public class Main{
 
         pedido1.mostrarResumen();
         pedido1.calcularTiempoEntrega();
-        pedido1.asignarRepartidor();
         pedido1.asignarRepartidor("Enrique");
+        pedido1.asignarRepartidor();
         pedido1.despachar();
         historial.registro(pedido1.getIdPedido(), PedidoComida.class.getSimpleName(), pedido1.getRepartidor());
         
@@ -27,8 +27,8 @@ public class Main{
 
         pedido2.mostrarResumen();
         pedido2.calcularTiempoEntrega();
-        pedido2.asignarRepartidor();
         pedido2.asignarRepartidor("");
+        pedido2.asignarRepartidor();
         pedido2.despachar();
         historial.registro(pedido2.getIdPedido(), PedidoComida.class.getSimpleName(), pedido2.getRepartidor());
 
@@ -37,8 +37,8 @@ public class Main{
         PedidoEncomienda pedido3 = new PedidoEncomienda(3, "Calle sur 450", 10);
         pedido3.mostrarResumen();
         pedido3.calcularTiempoEntrega();
-        pedido3.asignarRepartidor();
         pedido3.asignarRepartidor("Tedy");
+        pedido3.asignarRepartidor();
         pedido3.despachar();
         historial.registro(pedido3.getIdPedido(), PedidoEncomienda.class.getSimpleName(), pedido3.getRepartidor());
 
@@ -48,15 +48,30 @@ public class Main{
 
         pedido4.mostrarResumen();
         pedido4.calcularTiempoEntrega();
-        pedido4.asignarRepartidor();
         pedido4.asignarRepartidor("Norma");
+        pedido4.asignarRepartidor();
         pedido4.despachar();
-        historial.registro(pedido4.getIdPedido(), PedidoExpress.class.getSimpleName(), pedido4.getRepartidor());
-    
+        historial.registro(pedido4.getIdPedido(), PedidoEncomienda.class.getSimpleName(), pedido4.getRepartidor());
+
+        System.out.println("--------------------------");
+
+        PedidoExpress pedido5 = new PedidoExpress(5, "Calle oeste 1234", 12);
+
+        pedido5.mostrarResumen();
+        pedido5.calcularTiempoEntrega();
+        pedido5.asignarRepartidor("Pilar");
+        pedido5.asignarRepartidor();
+        pedido5.despachar();
+        historial.registro(pedido5.getIdPedido(), PedidoExpress.class.getSimpleName(), pedido5.getRepartidor());
+
+        pedido5.cancelar();
+        
+
+        System.out.println("---------------------");
         System.out.println("Historial");
         for (String i : historial.verHistorial()){
             
-            System.err.println("- " + i);
+            System.out.println("- " + i);
         }
     }
 }

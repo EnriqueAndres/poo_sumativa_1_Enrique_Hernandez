@@ -7,19 +7,12 @@ import app.Interfaces.Despachable;
 
 public class PedidoEncomienda extends Pedido implements Despachable, Cancelable{
 
-    private String repartidor;
-
 
     public PedidoEncomienda(int idPedido, String direccionEntrega, double distanciaKm) {
         super(idPedido, direccionEntrega, distanciaKm);
-        this.repartidor = "Sin repartidor";
     }
 
-    //getter
-    public String getRepartidor(){
-        return this.repartidor;
-    }
-
+   
     @Override
     public double calcularTiempoEntrega() {
         double tiempoInicial = 20;
@@ -39,17 +32,10 @@ public class PedidoEncomienda extends Pedido implements Despachable, Cancelable{
 
     @Override
     public void asignarRepartidor(){
-        System.out.println("Buscando repartidor para entrega de encomienda...");
+        System.out.println("Buscando repartidor para entrega de encomienda: " + repartidor);
     }
 
-    public void asignarRepartidor(String repartidor){
-        if (repartidor != null && !repartidor.isEmpty()){
-            this.repartidor = repartidor;
-        }else{
-            this.repartidor = "Anonimo";
-        }
-    }
-
+    
     @Override
     public void despachar(){
         System.out.println("Pedido despachado correctamente");
